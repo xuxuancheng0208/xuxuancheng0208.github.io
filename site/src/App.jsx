@@ -49,10 +49,19 @@ function Hero(){
    </dialog>
  </div></div></div>;
 }
+const publicationYears = [...new Set(papers.map(paper => paper.year))].sort().reverse();
+
 function Publications(){
  const [year,setYear]=useState('');
  const [openAbstract,setOpenAbstract]=useState(null);
- return <div className="publications" id="publications" style={{marginTop:'1rem'}}><div className="publications-select"><div className="card-title">Publications</div><select className="tag-select-filter" value={year} onChange={e=>setYear(e.target.value)} aria-label="Filter publications by year"><option value="">All</option><option>2026</option><option>2025</option></select></div>
+ return <div className="publications" id="publications" style={{marginTop:'1rem'}}>
+   <div className="publications-select">
+     <div className="card-title">Publications</div>
+     <select className="tag-select-filter" value={year} onChange={e=>setYear(e.target.value)} aria-label="Filter publications by year">
+       <option value="">All</option>
+       {publicationYears.map(y => <option key={y} value={y}>{y}</option>)}
+     </select>
+   </div>
  <div className="publications-list">{papers.filter(p=>!year||p.year===year).map(p=>{
  const url=p.links.find(l=>l.label==='Project page')?.url||p.links[0]?.url;
  return <div className="publication-card" id={p.id} key={p.id}><a href={url} className="publication-image-link" target="_blank" rel="noreferrer"><img src={p.image} className="publication-image" alt={p.title} loading="lazy"/></a><div className="publication-content">

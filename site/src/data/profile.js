@@ -64,7 +64,7 @@ export const papers = [
     "links": [
       {
         "label": "Paper",
-        "url": "https://arxiv.org/abs/2512.12193"
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_SMRABooth_Subject_and_Motion_Representation_Alignment_for_Customized_Video_Generation_CVPR_2026_paper.pdf"
       },
       {
         "label": "Project page",
@@ -93,7 +93,7 @@ export const papers = [
     "links": [
       {
         "label": "Paper",
-        "url": "https://arxiv.org/pdf/2606.26668"
+        "url": "https://dl.acm.org/doi/pdf/10.1145/3767308.3835039"
       },
       {
         "label": "Project page",
